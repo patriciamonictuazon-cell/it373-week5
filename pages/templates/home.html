@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Welcome</h1>
+    <p style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 2rem;">Discover amazing content and connect with our community.</p>
+    
+    <h2>Features</h2>
+    <ul>
+    {% for f in features %}
+    <li style="padding: 0.5rem 0; display: flex; align-items: center;">
+        <span style="margin-right: 0.75rem; color: var(--primary-color);">✓</span>
+        <span>{{ f }}</span>
+    </li>
+    {% endfor %}
+    </ul>
+</div>
+
+<div class="card" style="margin-top: 1.5rem;">
+    <h2>About This Platform</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eos nemo obcaecati iusto molestiae accusamus repellat sit dolores ducimus inventore itaque quas excepturi sequi, dolorum aperiam qui soluta incidunt facilis repellendus.</p>
+    <a href="{% url 'post_list' %}" class="btn" style="margin-top: 1rem;">Explore Posts</a>
+</div>
+{% endblock %}

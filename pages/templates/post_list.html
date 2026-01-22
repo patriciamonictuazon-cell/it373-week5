@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h1 style="margin: 0;">Posts</h1>
+        <span class="badge badge-primary">{{ posts.count }} post{{ posts.count|pluralize }}</span>
+    </div>
+    
+    {% if messages %}
+    <div class="messages">
+        <ul>
+            {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+
+<div class="post-list">
+    {% for post in posts %}
+    <div class="post-item">
+        <a href="{% url 'post_view' post.pk %}">{{ post.title }}</a>
+        <div class="card-meta">
+            Created: {{ post.created_at|date:"F d, Y" }}
+        </div>
+    </div>
+    {% empty %}
+    <div class="card empty-state">
+        <p>No posts yet.</p>
+        <a href="{% url 'post_create' %}" class="btn">Create Your First Post</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

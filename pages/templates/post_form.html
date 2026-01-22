@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}
+   {{ form.instance.pk|yesno:"Edit Post, Create New Post" }}
+{% endblock %}
+{% block content %}
+   {% if messages %}
+   <div class="messages">
+      <ul>
+         {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+         {% endfor %}
+      </ul>
+   </div>
+   {% endif %}
+   
+   <div class="card">
+      <h1>{{ form.instance.pk|yesno:"✏️ Edit Post, ✨ Create New Post" }}</h1>
+      <form method="POST">
+         {% csrf_token %}
+         <div class="form-group">
+            {{ form.as_p }}
+         </div>
+         {% if form.errors %}
+            <div class="messages">
+               <ul>
+                  {% for field, errors in form.errors.items %}
+                     <li class="error">
+                        <strong>{{ field|title }}:</strong> {{ errors|join:", " }}
+                     </li>
+                  {% endfor %}
+               </ul>
+            </div>
+         {% endif %}
+         <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+            <button type="submit">{{ form.instance.pk|yesno:"💾 Update Post, 💾 Save Post" }}</button>
+            {% if form.instance.pk %}
+            <a href="{% url 'post_view' form.instance.pk %}" class="btn btn-secondary">Cancel</a>
+            {% else %}
+            <a href="{% url 'post_list' %}" class="btn btn-secondary">Cancel</a>
+            {% endif %}
+         </div>
+      </form>
+   </div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Delete Post{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>🗑️ Delete Post</h1>
+    <div style="background-color: #fee2e2; border-left: 4px solid var(--error-color); padding: 1rem 1.5rem; border-radius: var(--radius-md); margin: 1.5rem 0;">
+        <p style="color: #991b1b; margin: 0; font-weight: 500;">Are you sure you want to delete this post?</p>
+        <p style="color: #991b1b; margin: 0.5rem 0 0; font-size: 1.125rem;"><strong>{{ post.title }}</strong></p>
+    </div>
+    <p style="color: var(--text-secondary);">This action cannot be undone.</p>
+    <form method="post" style="margin-top: 2rem;">
+       {% csrf_token %}
+       <div style="display: flex; gap: 1rem;">
+          <button type="submit" class="btn-danger" onclick="return confirm('Are you sure you want to delete this post? This action cannot be undone.')">🗑️ Confirm Delete</button>
+          <a href="{% url 'post_view' post.pk %}" class="btn btn-secondary">Cancel</a>
+       </div>
+    </form>
+</div>
+{% endblock %}
